@@ -172,3 +172,16 @@ h2{font-size:clamp(34px,4.4vw,52px)}
 .role-card{padding:24px 26px}
 .container{width:min(1160px,calc(100% - 48px))}
 @media(max-width:720px){.section{padding:56px 0}.container{width:min(100% - 32px,1160px)}body{font-size:16px}}
+/* dark mode fixes */
+body.dark .about-section{background:#0c2a20;color:#f1f4f2}
+body.dark .about-section h2{color:#fff;-webkit-text-fill-color:#fff}
+body.dark .timeline li:before{border-color:#0c2a20}
+body.dark .methods span{color:#b9dfc7}
+body.dark .pub-authors .me{color:#cfeab8}
+body.dark .ndvi-readout strong{color:#b9dfc7}
+body.dark .faq summary{color:#b9dfc7}
+body.dark .leaflet-tile{filter:brightness(.85) saturate(.8)}
+body.dark .selected-card{background:linear-gradient(150deg,#123c2f,#1d4d3a)}
+body.dark .hero-stats strong{color:#cfeab8}
+body.dark .feature-card>span,body.dark .eyebrow{color:#a8d8bb}
+body.dark .about-section .eyebrow{color:#cfeab8}
