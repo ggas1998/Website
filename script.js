@@ -26,3 +26,6 @@ const _lp=loadPublications;loadPublications=async()=>{await _lp();const el=docum
 loadPublications();
 
 if(window.L&&document.querySelector("#research-map")){const map=L.map("research-map",{scrollWheelZoom:false});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:12}).addTo(map);[["Bolzano — UNIBZ, MAP-Rezia",46.4983,11.3548],["Nuoro / Sassari — teaching & PhD",40.321,9.33],["Córdoba — Erasmus traineeship",37.8847,-4.7792],["Perth — ArborCarbon",-31.9505,115.8605]].forEach(([t,la,lo])=>L.marker([la,lo]).addTo(map).bindPopup(t));map.fitBounds([[46.5,11.35],[40.32,9.33],[37.88,-4.78],[-31.95,115.86]],{padding:[30,30]});}
+
+const tt=document.querySelector("#to-top");addEventListener("scroll",()=>tt?.classList.toggle("show",scrollY>700),{passive:true});tt?.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+document.querySelector("#copy-email")?.addEventListener("click",async e=>{try{await navigator.clipboard.writeText("gsatta@unibz.it");e.target.textContent="Copied ✓";setTimeout(()=>e.target.textContent="Copy email",2000)}catch{}});

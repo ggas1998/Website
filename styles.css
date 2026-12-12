@@ -120,3 +120,10 @@ body.dark .pub-authors .me{color:var(--accent)}
   .hero-stats strong{font-size:25px}
   .brand-mark{width:38px;flex-basis:38px}
 }
+
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 6px}
+.skills span{padding:7px 13px;border:1px solid rgba(207,234,184,.4);border-radius:999px;font-size:12.5px;color:var(--accent)}
+.to-top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--green);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:120;box-shadow:var(--shadow)}
+.to-top.show{opacity:1;pointer-events:auto}
+.copy-email{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:13px;text-align:left}
+@media print{.site-header,.hero-actions,.hero-links,.pub-tools,.to-top,.scroll-progress{display:none!important}.section{padding:30px 0}}
