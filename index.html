@@ -9,8 +9,8 @@
   <meta property="og:description" content="Forest ecologist and remote sensing researcher based in Bolzano, Italy.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ggas1998.github.io/Website/">
-  <meta property="og:image" content="https://ggas1998.github.io/Website/assets/logo.svg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://ggas1998.github.io/Website/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ggas1998.github.io/Website/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,8 @@
   <meta name="color-scheme" content="light dark">
   <title>Gabriele Giuseppe Antonio Satta, PhD</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#research">Skip to content</a>
@@ -57,7 +58,7 @@
       <p class="hero-text" data-i18n="hero_text">I study Mediterranean forest health and climate-driven ecosystem change by integrating Earth observation, field ecology, GIS and spatial modelling.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#research"><span data-i18n="hero_cta_1">Explore research</span> ↗</a>
-        <a class="btn btn-secondary" href="#publications"><span data-i18n="hero_cta_2">View publications</span> ↓</a>
+        <a class="btn btn-secondary" href="#publications"><span data-i18n="hero_cta_2">View publications</span> ↓</a><a class="btn btn-secondary" href="assets/CV_Satta.pdf" download><span data-i18n="downloadCv">Download CV</span> ↓</a>
       </div>
       <div class="hero-links">
         <a href="mailto:gsatta@unibz.it">gsatta@unibz.it</a>
@@ -72,12 +73,12 @@
         <div><strong>2</strong><span data-i18n="statAwards">young scientist awards</span></div>
       </div>
     </div>
-    <aside class="hero-panel">
+    <aside class="hero-side"><img class="hero-photo" src="assets/profile.jpg" alt="Gabriele Giuseppe Antonio Satta" width="640" height="640"><div class="hero-panel">
       <div class="panel-label" data-i18n="current_focus">Current focus</div>
       <article><span>01</span><div><strong data-i18n="focus1t">Forest health</strong><p data-i18n="focus1p">Drought-induced dieback and tree mortality.</p></div></article>
       <article><span>02</span><div><strong data-i18n="focus2t">Earth observation</strong><p data-i18n="focus2p">Sentinel-2, aerial imagery and spatial indicators.</p></div></article>
       <article><span>03</span><div><strong data-i18n="focus3t">Spatial modelling</strong><p data-i18n="focus3p">GIS, machine learning and predictive mapping.</p></div></article>
-    </aside>
+    </div></aside>
   </div>
 </section>
 
@@ -119,11 +120,34 @@
         <a class="text-link" href="https://orcid.org/0009-0001-7762-0676" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a class="text-link" href="https://scholar.google.it/citations?user=EMTdLEsAAAAJ&amp;hl=it" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
       </div>
     </div>
+    <div class="selected-grid">
+      <article class="reveal selected-card"><span>2026 · Remote Sensing of Environment</span><h3>deadtrees.earth</h3><p data-i18n="sel1">A global open dataset of tree mortality — machine-learning-ready data to monitor forest dieback worldwide.</p></article>
+      <article class="reveal selected-card"><span>2026 · Alpine forests</span><h3 data-i18n="sel2t">Canopy height mapping in the Alps</h3><p data-i18n="sel2">Wall-to-wall canopy structure from Earth observation, supporting biodiversity monitoring in protected areas.</p></article>
+      <article class="reveal selected-card"><span>2025 · Plant Pathology</span><h3>Multiple <em>Phytophthora</em> species in Sardinia</h3><p data-i18n="sel3">Pathogens behind wild olive decline in Sardinia — field pathology meets spatial analysis.</p></article>
+    </div>
     <p class="sync-status"><span data-i18n="lastSync">Last synchronized</span>: <span id="last-sync">—</span></p>
     <div id="publication-list" class="publication-list"><div class="loading-message">Loading publications…</div></div>
   </div>
 </section>
 
+<section id="fieldwork" class="section">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="mapEyebrow">Fieldwork & collaborations</p><h2 data-i18n="mapTitle">Where the research happens</h2></div>
+    <p class="section-lead" data-i18n="mapLead">From Sardinian oak forests to Alpine protected areas, with research stays in Spain and Australia.</p></div>
+    <div id="research-map" class="research-map" role="img" aria-label="Map of research locations"></div>
+  </div>
+</section>
+<section id="talks" class="section section-soft">
+  <div class="container">
+    <p class="eyebrow" data-i18n="talksEyebrow">Talks & teaching</p>
+    <h2 data-i18n="talksTitle">Sharing the work</h2>
+    <div class="talks-grid">
+      <article class="reveal update-card"><span class="update-label">2026/2027 · Nuoro</span><h3 data-i18n="talk1t">Earth Observation for Forest Monitoring</h3><p data-i18n="talk1">Contract lecturer, MSc in Mediterranean Forest Systems, University of Sassari (3 ECTS, 24 hours).</p></article>
+      <article class="reveal update-card"><span class="update-label">2025 · Sassari</span><h3>IOBC-WPRS Oak Forests</h3><p data-i18n="talk2">Young Scientist Award for best oral presentation on oak forest health monitoring.</p></article>
+      <article class="reveal update-card"><span class="update-label">2026 · Sassari</span><h3>SISEF Congress</h3><p data-i18n="talk3">Umberto Bagnaresi Young Scientist Award for best poster.</p></article>
+    </div>
+  </div>
+</section>
 <section id="updates" class="section section-soft">
   <div class="container">
     <p class="eyebrow" data-i18n="updatesEyebrow">Updates</p>
@@ -149,6 +173,13 @@
           <p data-i18n="role2Text">“Earth Observation for Forest Monitoring” module (3 ECTS, 24 hours), Master’s in Mediterranean Forest Systems, Nuoro campus — academic year 2026/2027.</p>
         </article>
       </div>
+      <ol class="timeline">
+        <li><span>2026–</span><div><strong data-i18n="tl1t">Research fellow, Bolzano</strong><p data-i18n="tl1">MAP-Rezia · contract lecturer, University of Sassari (Nuoro)</p></div></li>
+        <li><span>2025–2026</span><div><strong data-i18n="tl2t">Research scholarship, Sassari</strong><p data-i18n="tl2">Oak forest health through satellite data and predictive models</p></div></li>
+        <li><span>2024–2025</span><div><strong>ArborCarbon, Perth (Australia)</strong><p data-i18n="tl3">Remote sensing consultant — airborne and satellite forest health monitoring</p></div></li>
+        <li><span>2023</span><div><strong data-i18n="tl4t">Erasmus traineeship, Córdoba</strong><p data-i18n="tl4">Modelling the spread of forest pathogens</p></div></li>
+        <li><span>2022–2026</span><div><strong data-i18n="tl5t">PhD, University of Sassari</strong><p data-i18n="tl5">Agricultural Sciences, evaluated Excellent · BSc and MSc cum laude</p></div></li>
+      </ol>
       <div class="about-meta">
         <div><span data-i18n="based">Based in</span><strong data-i18n="place">Bolzano, Italy</strong></div>
         <div><span data-i18n="awards">Awards</span><strong data-i18n="awardsVal">Young Scientist Award, IOBC-WPRS 2025 · Umberto Bagnaresi Award, SISEF 2026</strong></div>
@@ -171,6 +202,7 @@
   <div class="container footer-bottom">© <span id="year"></span> Gabriele Giuseppe Antonio Satta · Bolzano, Italy</div>
 </footer>
 
-<script src="script.js?v=6" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="script.js?v=7" defer></script>
 </body>
 </html>
