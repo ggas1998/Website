@@ -72,3 +72,14 @@ body.dark .pub-authors .me{color:var(--accent)}
 .timeline p{margin:2px 0 0;color:rgba(255,255,255,.68);font-size:14px}
 @media(max-width:1000px){.selected-grid,.talks-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.selected-grid,.talks-grid{grid-template-columns:1fr}.research-map{height:340px}.hero-photo{width:150px;height:150px}}
+
+/* timeline v2 */
+.timeline{border-left:0;padding-left:0;position:relative}
+.timeline:before{content:"";position:absolute;left:107px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),rgba(207,234,184,.15))}
+.timeline li{grid-template-columns:84px 1fr;gap:44px;padding:0 0 14px 0;align-items:start}
+.timeline li:before{left:101px;top:16px;width:14px;height:14px;z-index:1}
+.timeline span{justify-self:end;text-align:right;background:rgba(207,234,184,.14);border:1px solid rgba(207,234,184,.35);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.timeline li>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;transition:transform .3s,background .3s}
+.timeline li>div:hover{transform:translateX(4px);background:rgba(255,255,255,.09)}
+.timeline strong{font-size:16.5px}
+@media(max-width:560px){.timeline:before{left:7px}.timeline li{grid-template-columns:1fr;gap:8px;padding-left:28px}.timeline li:before{left:1px;top:10px}.timeline span{justify-self:start;text-align:left}}
