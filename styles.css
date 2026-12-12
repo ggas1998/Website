@@ -156,3 +156,19 @@ body.dark .section-heading h2,body.dark .section>div>h2{background:linear-gradie
 .faq summary{cursor:pointer;font-weight:700;color:var(--green)}
 .faq p{color:var(--muted);margin:10px 0 2px}
 @media(max-width:720px){.ndvi-scene{height:260px}}
+
+/* layout polish v25 */
+body{font-size:16.5px}
+.section{padding:84px 0}
+.section-heading{margin-bottom:44px}
+h2{font-size:clamp(34px,4.4vw,52px)}
+.hero-text{font-size:18.5px;max-width:640px}
+.feature-card,.update-card,.selected-card{padding:30px}
+.feature-card p,.update-card p{font-size:15.5px;line-height:1.65}
+.project-card{padding:30px;min-height:340px}
+.project-card p{font-size:15.5px;line-height:1.65}
+.publication h3{font-size:19px}
+.about-lead{max-width:720px}
+.role-card{padding:24px 26px}
+.container{width:min(1160px,calc(100% - 48px))}
+@media(max-width:720px){.section{padding:56px 0}.container{width:min(100% - 32px,1160px)}body{font-size:16px}}
