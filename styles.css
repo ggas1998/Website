@@ -48,3 +48,10 @@ body.dark .pub-authors .me{color:var(--accent)}
 .research-grid,.project-grid,.updates-grid{align-items:stretch}
 .section-heading h2{margin-bottom:0}
 @media(max-width:720px){.hero-stats{grid-template-columns:1fr;gap:14px}.hero-stats>div{padding:0}.hero-stats>div+div{padding-left:0;border-left:0}.hero-stats strong{font-size:28px}.publication{padding:22px 6px}}
+
+.about-lead{font-size:18px;line-height:1.65;color:rgba(255,255,255,.88);margin-top:0}
+.role-cards{display:grid;gap:14px;margin:26px 0 14px}
+.role-card{padding:22px 24px;border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--accent);border-radius:18px;background:rgba(255,255,255,.05)}
+.role-card span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.role-card h3{font-family:"Libre Baskerville",serif;font-size:21px;margin:8px 0 6px;line-height:1.25}
+.role-card p{margin:0;color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.6}
