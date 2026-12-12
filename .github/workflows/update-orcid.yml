@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: site-refresh-bilingual
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -30,4 +30,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- data/publications.json
           git commit -m "chore: refresh ORCID publications"
-          git push origin HEAD:site-refresh-bilingual
+          git push origin HEAD:main
