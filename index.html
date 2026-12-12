@@ -20,7 +20,7 @@
   <title>Gabriele Giuseppe Antonio Satta, PhD</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <a class="skip-link" href="#research">Skip to content</a>
@@ -50,7 +50,7 @@
 </header>
 
 <main>
-<section id="home" class="hero">
+<section id="home" class="hero"><canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="container hero-grid">
     <div>
       <p class="eyebrow" data-i18n="hero_eyebrow">Forest ecologist & remote sensing researcher</p>
@@ -191,7 +191,7 @@
   <div class="container footer-grid">
     <div><img src="assets/logo-light.svg" class="footer-logo" alt=""><h2>Gabriele Giuseppe Antonio Satta, PhD</h2><p data-i18n="footerRole">Forest ecologist · Remote sensing researcher</p></div>
     <div class="footer-links">
-      <a href="mailto:gsatta@unibz.it">gsatta@unibz.it ↗</a><button id="copy-email" class="copy-email" type="button">Copy email</button>
+      <span class="email-row"><a href="mailto:gsatta@unibz.it">gsatta@unibz.it ↗</a><button id="copy-email" class="copy-email" type="button" aria-label="Copy email">⧉ Copy</button></span>
       <a href="https://www.linkedin.com/in/gabriele-giuseppe-antonio-satta/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <a href="https://orcid.org/0009-0001-7762-0676" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.it/citations?user=EMTdLEsAAAAJ&amp;hl=it" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a href="https://github.com/ggas1998" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
@@ -200,6 +200,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="script.js?v=19" defer></script>
+<script src="script.js?v=20" defer></script>
 </body>
 </html>

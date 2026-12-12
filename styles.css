@@ -137,3 +137,9 @@ body.dark .pub-authors .me{color:var(--accent)}
 .about-section h2{background:none;color:#fff;-webkit-text-fill-color:#fff}
 body.dark .section-heading h2,body.dark .section>div>h2{background:linear-gradient(90deg,#b9dfc7,#a8d8bb);-webkit-background-clip:text;background-clip:text}
 @media(max-width:720px){.hero-photo{width:150px;height:150px}.methods{gap:8px}.methods span{font-size:12.5px}}
+
+.email-row{display:flex;align-items:center;gap:10px}
+.copy-email{padding:4px 11px;font-size:11.5px;border-radius:999px;white-space:nowrap}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hero-grid{z-index:2}
+.feature-card,.project-card,.selected-card{transform-style:preserve-3d;will-change:transform}
