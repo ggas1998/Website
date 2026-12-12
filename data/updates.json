@@ -1,4 +1,23 @@
 {
-  "last_updated": "2026-08-16",
-  "updates": []
+  "last_updated": "2026-12-12",
+  "updates": [
+    {
+      "source": "Award · Sep 2026",
+      "date": "2026-09",
+      "title": "Umberto Bagnaresi Young Scientist Award",
+      "text": "Best poster at the SISEF national congress in Sassari, for work on forest pathogens and climate change."
+    },
+    {
+      "source": "Research · Jun 2026",
+      "date": "2026-06",
+      "title": "Joined MAP-Rezia at UNIBZ",
+      "text": "Research fellowship in Bolzano: remote sensing and machine learning for forest biodiversity in Alpine protected areas."
+    },
+    {
+      "source": "Teaching · 2026/2027",
+      "date": "2026-10",
+      "title": "Contract lecturer in Nuoro",
+      "text": "Teaching Earth Observation for Forest Monitoring in the MSc in Mediterranean Forest Systems, University of Sassari."
+    }
+  ]
 }
