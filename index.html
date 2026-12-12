@@ -20,7 +20,7 @@
   <title>Gabriele Giuseppe Antonio Satta, PhD</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 <a class="skip-link" href="#research">Skip to content</a>
@@ -97,6 +97,25 @@
   </div>
 </section>
 
+<section id="explorer" class="section explorer">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="expEyebrow">Interactive</p><h2 data-i18n="expTitle">See forest decline through satellite eyes</h2></div>
+    <p class="section-lead" data-i18n="expLead">Drag the slider: as drought intensifies, canopy greenness (NDVI) falls and dieback spreads — the signal I detect with Sentinel-2 time series.</p></div>
+    <div class="ndvi-box">
+      <div id="ndvi-scene" class="ndvi-scene" aria-hidden="true"></div>
+      <div class="ndvi-controls">
+        <label for="ndvi-range" data-i18n="expDrought">Drought intensity</label>
+        <input id="ndvi-range" type="range" min="0" max="100" value="20">
+        <div class="ndvi-readout"><span>NDVI <strong id="ndvi-value">0.72</strong></span><span id="ndvi-state" data-i18n="expHealthy">Healthy canopy</span></div>
+      </div>
+    </div>
+    <div class="faq">
+      <details><summary data-i18n="faq1q">What do you actually measure from space?</summary><p data-i18n="faq1a">Canopy greenness, structure and change over time: spectral indices, texture and phenology from Sentinel-2, aerial imagery and LiDAR, validated with field surveys.</p></details>
+      <details><summary data-i18n="faq2q">Can we collaborate or invite you to teach?</summary><p data-i18n="faq2a">Yes — research collaborations, guest lectures and training on Earth observation for forest monitoring. Write to gsatta@unibz.it.</p></details>
+      <details><summary data-i18n="faq3q">Is your data and code open?</summary><p data-i18n="faq3a">Where possible, yes: publications are open access and datasets such as deadtrees.earth are shared for reuse.</p></details>
+    </div>
+  </div>
+</section>
 <section id="projects" class="section section-soft">
   <div class="container">
     <p class="eyebrow" data-i18n="projects_eyebrow">Projects & themes</p>
@@ -200,6 +219,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="script.js?v=20" defer></script>
+<script src="script.js?v=21" defer></script>
 </body>
 </html>
