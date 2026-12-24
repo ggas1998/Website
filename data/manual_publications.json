@@ -23,6 +23,33 @@
         "Patrick Kacic",
         "Roberto Tognetti"
       ]
+    },
+    {
+      "title": "Tree climbing a supporto dell’estrazione di sughero in quota: alcuni risultati del Progetto Làndhe",
+      "year": 2025,
+      "type": "magazine-article",
+      "journal": "Sherwood - Foreste e Alberi Oggi",
+      "url": "https://www.rivistasherwood.it/t/fuori-foresta/estrazione-sughero-treeclimbing-progetto-landhe.html",
+      "authors": [
+        "P. Cetera",
+        "Gabriele Giuseppe Antonio Satta",
+        "I. Piredda",
+        "Y. Giambastiani",
+        "M. Mattei"
+      ]
+    },
+    {
+      "title": "Emergenza ambientale in Sardegna: il deperimento della quercia da sughero",
+      "year": 2024,
+      "journal": "Sherwood - Foreste e Alberi Oggi",
+      "url": "https://www.rivistasherwood.it/t/gestione/sardegna-deperimento-sughere.html"
+    },
+    {
+      "title": "deadtrees.earth — An open-access and interactive database for centimeter-scale aerial imagery to uncover global tree mortality dynamics",
+      "doi": "10.1016/j.rse.2025.115027",
+      "volume": "332",
+      "pages": "115027",
+      "authors_truncated": true
     }
   ]
 }

@@ -1,36 +1,409 @@
-function richTitle(el,txt){String(txt||"").split(/(Phytophthora(?:\s+[a-z]+)?)/g).forEach(part=>{if(/^Phytophthora/.test(part)&&!/^Phytophthora\s+(species|spp\.?|induced)/.test(part)){const em=document.createElement("em");em.textContent=part;el.appendChild(em)}else if(/^Phytophthora/.test(part)){const em=document.createElement("em");em.textContent="Phytophthora";el.appendChild(em);el.append(part.slice(12))}else el.append(part)});return el}
-const translations={
-en:{nav_home:"Home",nav_research:"Research",nav_projects:"Projects",nav_publications:"Publications",nav_updates:"Updates",nav_about:"About",nav_contact:"Contact",expEyebrow:"Interactive",expTitle:"See forest decline through satellite eyes",expLead:"Drag the slider: as drought intensifies, canopy greenness (NDVI) falls and dieback spreads — the signal I detect with Sentinel-2 time series.",expDrought:"Drought intensity",expHealthy:"Healthy canopy",faq1q:"What do you actually measure from space?",faq1a:"Canopy greenness, structure and change over time: spectral indices, texture and phenology from Sentinel-2, aerial imagery and LiDAR, validated with field surveys.",faq2q:"Can we collaborate or invite you to teach?",faq2a:"Yes — research collaborations, guest lectures and training on Earth observation for forest monitoring. Write to gsatta@unibz.it.",faq3q:"Is your data and code open?",faq3a:"Where possible, yes: publications are open access and datasets such as deadtrees.earth are shared for reuse.",focusNew1:"Forest biodiversity mapping in Alpine protected areas.",focusNew2t:"Teaching · Nuoro",focusNew2:"Earth Observation for Forest Monitoring, 2026/2027.",m1:"Field surveys",m2:"Drones & LiDAR",m3:"Machine learning",m4:"Maps & decisions",downloadCv:"Download CV",sel1:"A global open dataset of tree mortality — machine-learning-ready data to monitor forest dieback worldwide.",sel2t:"Canopy height mapping in the Alps",sel2:"Wall-to-wall canopy structure from Earth observation, supporting biodiversity monitoring in protected areas.",sel3:"Pathogens behind wild olive decline in Sardinia — field pathology meets spatial analysis.",mapEyebrow:"Fieldwork & collaborations",mapTitle:"Where the research happens",mapLead:"From Sardinian oak forests to Alpine protected areas, with research stays in Spain and Australia.",talksEyebrow:"Talks & teaching",talksTitle:"Sharing the work",talk1t:"Earth Observation for Forest Monitoring",talk1:"Contract lecturer, MSc in Mediterranean Forest Systems, University of Sassari (3 ECTS, 24 hours).",talk2:"Young Scientist Award for best oral presentation on oak forest health monitoring.",talk3:"Umberto Bagnaresi Young Scientist Award for best poster.",tl1t:"Research fellow, Bolzano",tl1:"Free University of Bozen-Bolzano · MAP-Rezia project",tl1bt:"Contract lecturer, Nuoro (Sardinia)",tl1b:"University of Sassari · Earth Observation for Forest Monitoring",tl2t:"Research scholarship, Sassari",tl2:"Oak forest health through satellite data and predictive models",tl3:"Remote sensing consultant — airborne and satellite forest health monitoring",tl4t:"Erasmus traineeship, Córdoba",tl4:"Modelling the spread of forest pathogens",tl5t:"PhD, University of Sassari",tl5:"Agricultural Sciences, evaluated Excellent",tlBscT:"BSc, University of Sassari",tlBsc:"Forestry and Environmental Sciences, cum laude",tlMscT:"MSc, University of Sassari",tlMsc:"Forestry and Environmental Sciences, cum laude · qualified agronomist and forester (2022)",tl2022T:"Research scholarship, Sassari",tl2022:"Fire risk analysis and preventive management of arboreal pasture",statPubs:"publications on ORCID",statPhd:"PhD, evaluated Excellent",statAwards:"young scientist awards",hero_eyebrow:"Forest ecologist & remote sensing researcher",hero_title_1:"Understanding forests",hero_title_2:"from field to space.",hero_text:"I study Mediterranean forest health and climate-driven ecosystem change by integrating Earth observation, field ecology, GIS and spatial modelling.",hero_cta_1:"Explore research",hero_cta_2:"View publications",current_focus:"Current focus",focus1t:"Forest health",focus1p:"Drought-induced dieback and tree mortality.",focus2t:"Earth observation",focus2p:"Sentinel-2, aerial imagery and spatial indicators.",focus3t:"Spatial modelling",focus3p:"GIS, machine learning and predictive mapping.",research_eyebrow:"Research",research_title:"Forest ecosystems under environmental change",research_lead:"My research combines ecological understanding with geospatial technologies to detect, quantify and explain changes in Mediterranean forests.",rc1t:"Forest health & dieback",rc1p:"Drought-related crown dieback, tree mortality and forest decline.",rc2t:"Remote sensing",rc2p:"Satellite and aerial Earth observation for canopy condition and disturbance monitoring.",rc3t:"GIS & spatial modelling",rc3p:"Geospatial analysis and machine-learning workflows focused on interpretable maps.",projects_eyebrow:"Projects & themes",projects_title:"Selected research directions",p0m:"2026–present · MAP-Rezia, Interreg Italy–Switzerland",p0t:"Forest biodiversity mapping in Alpine protected areas",p0p:"Remote sensing and machine learning for tree species classification and biodiversity monitoring at the Free University of Bozen-Bolzano.",teaching:"Teaching",teachingVal:"Contract lecturer, Earth Observation for Forest Monitoring — University of Sassari, Nuoro (2026/2027)",awards:"Awards",awardsVal:"Young Scientist Award, IOBC-WPRS 2025 · Umberto Bagnaresi Award, SISEF 2026",p1m:"2022–2026 · PhD research",p1t:"Monitoring Mediterranean oak health through remote sensing",p1p:"Integration of remote sensing, field observations and forest-health indicators.",p2m:"2025–2026 · Forest dieback",p2t:"Drought-induced forest dieback",p2p:"Detection, mapping and modelling with Sentinel-2 and machine learning.",p3m:"2024 · Fire ecology",p3t:"Forest grazing & fire severity",p3p:"Assessment of prescribed forest grazing as a wildfire mitigation strategy.",pub_eyebrow:"Publications",pub_title:"Scientific outputs",searchLabel:"Search publications",searchPlaceholder:"Search publications",yearLabel:"Filter by year",allYears:"All years",lastSync:"Last synchronized",updatesEyebrow:"Updates",updates_title:"Latest research activity",about_eyebrow:"About",about_title:"Ecology, Earth observation and maps.",about_text:"Forest ecologist and remote sensing researcher, PhD in Agricultural Sciences (University of Sassari, 2026, evaluated Excellent). I work between the Alps and Sardinia: research on forest biodiversity and health with satellite data, drones and machine learning, and university teaching in Earth observation.",role1Label:"Research · Bolzano",role1Title:"Research fellow, Free University of Bozen-Bolzano",role1Text:"MAP-Rezia Interreg Italy–Switzerland project: remote sensing and machine learning to map and monitor forest biodiversity in Alpine protected areas.",role2Label:"Teaching · Nuoro, Sardinia",role2Title:"Contract lecturer, University of Sassari",role2Text:"“Earth Observation for Forest Monitoring” module (3 ECTS, 24 hours), Master’s in Mediterranean Forest Systems, Nuoro campus — academic year 2026/2027.",affiliation:"Current affiliation",based:"Based in",place:"Bolzano, Italy",footerRole:"Forest ecologist · Remote sensing researcher",openMenu:"Open menu",closeMenu:"Close menu",dark:"Use dark theme",light:"Use light theme",switchLanguage:"Switch to Italian",noPubs:"No publications found.",pubError:"Publications temporarily unavailable. Please use ORCID.",openPub:"Open publication",publication:"Publication",loadingUpdates:"Loading updates…",noUpdates:"No updates published yet.",viewLinkedIn:"View on LinkedIn",updatesError:"Updates temporarily unavailable.",heroFigureCaption:"Aerial imagery and semantic masks across forest biomes.",sitesLabel:"aerial sites",patchesLabel:"image patches",biomesLabel:"biome groups",featuredMeta:"2026 · Open data & machine learning",featuredTitle:"Global tree-mortality intelligence",featuredText:"Open aerial imagery, ecological coverage and machine-learning-ready data for forest mortality monitoring.",exploreDataset:"Explore the dataset ↗",mediaCredit:"Scientific visuals:"},
-it:{nav_home:"Home",nav_research:"Ricerca",nav_projects:"Progetti",nav_publications:"Pubblicazioni",nav_updates:"Aggiornamenti",nav_about:"Profilo",nav_contact:"Contatti",expEyebrow:"Interattivo",expTitle:"Il deperimento forestale visto dal satellite",expLead:"Muovi lo slider: con la siccità la greenness della chioma (NDVI) cala e il deperimento si diffonde — il segnale che rilevo con le serie Sentinel-2.",expDrought:"Intensità della siccità",expHealthy:"Chioma sana",faq1q:"Cosa misuri davvero dallo spazio?",faq1a:"Greenness, struttura e cambiamenti della chioma nel tempo: indici spettrali, texture e fenologia da Sentinel-2, immagini aeree e LiDAR, validati in campo.",faq2q:"Possiamo collaborare o invitarti a insegnare?",faq2a:"Sì: collaborazioni di ricerca, seminari e formazione su Earth observation per il monitoraggio forestale. Scrivimi a gsatta@unibz.it.",faq3q:"I tuoi dati e codice sono aperti?",faq3a:"Dove possibile sì: pubblicazioni open access e dataset come deadtrees.earth condivisi per il riuso.",focusNew1:"Mappatura della biodiversità forestale nelle aree protette alpine.",focusNew2t:"Docenza · Nuoro",focusNew2:"EO per il monitoraggio forestale, 2026/2027.",m1:"Rilievi di campo",m2:"Droni e LiDAR",m3:"Machine learning",m4:"Mappe e decisioni",downloadCv:"Scarica il CV",sel1:"Dataset globale aperto sulla mortalità degli alberi: dati pronti per il machine learning per monitorare il deperimento forestale nel mondo.",sel2t:"Mappatura dell’altezza delle chiome nelle Alpi",sel2:"Struttura delle chiome da Earth observation a copertura completa, a supporto del monitoraggio della biodiversità nelle aree protette.",sel3:"I patogeni dietro il declino dell’olivastro in Sardegna: patologia di campo e analisi spaziale.",mapEyebrow:"Campo e collaborazioni",mapTitle:"Dove avviene la ricerca",mapLead:"Dalle querce della Sardegna alle aree protette alpine, con periodi di ricerca in Spagna e Australia.",talksEyebrow:"Talk e docenza",talksTitle:"Condividere il lavoro",talk1t:"EO per il monitoraggio forestale",talk1:"Docente a contratto, Laurea magistrale in Sistemi Forestali Mediterranei, Università di Sassari (3 CFU, 24 ore).",talk2:"Young Scientist Award per la migliore presentazione orale sul monitoraggio della salute delle querce.",talk3:"Premio Umberto Bagnaresi Young Scientist per il miglior poster.",tl1t:"Borsista di ricerca, Bolzano",tl1:"Libera Università di Bolzano · progetto MAP-Rezia",tl1bt:"Docente a contratto, Nuoro (Sardegna)",tl1b:"Università di Sassari · EO per il monitoraggio forestale",tl2t:"Borsa di ricerca, Sassari",tl2:"Salute delle foreste di quercia con dati satellitari e modelli predittivi",tl3:"Consulente in telerilevamento: monitoraggio della salute forestale da aereo e satellite",tl4t:"Tirocinio Erasmus, Córdoba",tl4:"Modellizzazione della diffusione dei patogeni forestali",tl5t:"PhD, Università di Sassari",tl5:"Scienze Agrarie, valutazione Excellent",tlBscT:"Laurea triennale, Università di Sassari",tlBsc:"Scienze Forestali e Ambientali, cum laude",tlMscT:"Laurea magistrale, Università di Sassari",tlMsc:"Scienze Forestali e Ambientali, cum laude · abilitazione agronomo e forestale (2022)",tl2022T:"Borsa di ricerca, Sassari",tl2022:"Analisi del rischio incendi e gestione preventiva del pascolo arborato",statPubs:"pubblicazioni su ORCID",statPhd:"PhD, valutazione Excellent",statAwards:"premi young scientist",hero_eyebrow:"Ecologo forestale e ricercatore in telerilevamento",hero_title_1:"Comprendere le foreste",hero_title_2:"dal campo allo spazio.",hero_text:"Studio la salute delle foreste mediterranee e le trasformazioni degli ecosistemi indotte dal clima integrando osservazione della Terra, ecologia di campo, GIS e modellistica spaziale.",hero_cta_1:"Esplora la ricerca",hero_cta_2:"Vedi le pubblicazioni",current_focus:"Temi attuali",focus1t:"Salute delle foreste",focus1p:"Deperimento indotto dalla siccità e mortalità degli alberi.",focus2t:"Osservazione della Terra",focus2p:"Sentinel-2, immagini aeree e indicatori spaziali.",focus3t:"Modellistica spaziale",focus3p:"GIS, machine learning e cartografia predittiva.",research_eyebrow:"Ricerca",research_title:"Ecosistemi forestali nel cambiamento ambientale",research_lead:"La mia ricerca unisce interpretazione ecologica e tecnologie geospaziali per rilevare, quantificare e spiegare i cambiamenti nelle foreste mediterranee.",rc1t:"Salute e deperimento forestale",rc1p:"Deperimento delle chiome legato alla siccità, mortalità degli alberi e declino forestale.",rc2t:"Telerilevamento",rc2p:"Osservazione satellitare e aerea delle condizioni della chioma e dei disturbi.",rc3t:"GIS e modellistica spaziale",rc3p:"Analisi geospaziali e procedure di machine learning orientate a mappe interpretabili.",projects_eyebrow:"Progetti e temi",projects_title:"Linee di ricerca selezionate",p0m:"2026–presente · MAP-Rezia, Interreg Italia–Svizzera",p0t:"Mappatura della biodiversità forestale nelle aree protette alpine",p0p:"Telerilevamento e machine learning per la classificazione delle specie arboree e il monitoraggio della biodiversità alla Libera Università di Bolzano.",teaching:"Insegnamento",teachingVal:"Docente a contratto, EO per il monitoraggio forestale — Università di Sassari, Nuoro (2026/2027)",awards:"Premi",awardsVal:"Young Scientist Award, IOBC-WPRS 2025 · Premio Umberto Bagnaresi, SISEF 2026",p1m:"2022–2026 · Ricerca di dottorato",p1t:"Monitoraggio della salute delle querce mediterranee mediante telerilevamento",p1p:"Integrazione di telerilevamento, osservazioni di campo e indicatori di salute forestale.",p2m:"2025–2026 · Deperimento forestale",p2t:"Deperimento forestale indotto dalla siccità",p2p:"Rilevamento, mappatura e modellistica con Sentinel-2 e machine learning.",p3m:"2024 · Ecologia del fuoco",p3t:"Pascolo forestale e severità degli incendi",p3p:"Valutazione del pascolo forestale prescritto come strategia di mitigazione degli incendi.",pub_eyebrow:"Pubblicazioni",pub_title:"Produzione scientifica",searchLabel:"Cerca pubblicazioni",searchPlaceholder:"Cerca pubblicazioni",yearLabel:"Filtra per anno",allYears:"Tutti gli anni",lastSync:"Ultima sincronizzazione",updatesEyebrow:"Aggiornamenti",updates_title:"Attività di ricerca recenti",about_eyebrow:"Profilo",about_title:"Ecologia, osservazione della Terra e mappe.",about_text:"Ecologo forestale e ricercatore in telerilevamento, PhD in Scienze Agrarie (Università di Sassari, 2026, valutazione Excellent). Lavoro tra le Alpi e la Sardegna: ricerca su biodiversità e salute delle foreste con dati satellitari, droni e machine learning, e docenza universitaria in Earth observation.",role1Label:"Ricerca · Bolzano",role1Title:"Borsista di ricerca, Libera Università di Bolzano",role1Text:"Progetto MAP-Rezia Interreg Italia–Svizzera: telerilevamento e machine learning per mappare e monitorare la biodiversità forestale nelle aree protette alpine.",role2Label:"Docenza · Nuoro, Sardegna",role2Title:"Docente a contratto, Università di Sassari",role2Text:"Modulo “EO per il monitoraggio forestale” (3 CFU, 24 ore), Laurea magistrale in Sistemi Forestali Mediterranei, sede di Nuoro — anno accademico 2026/2027.",affiliation:"Affiliazione attuale",based:"Sede",place:"Bolzano, Italia",footerRole:"Ecologo forestale · Ricercatore in telerilevamento",openMenu:"Apri il menu",closeMenu:"Chiudi il menu",dark:"Usa il tema scuro",light:"Usa il tema chiaro",switchLanguage:"Passa all'inglese",noPubs:"Nessuna pubblicazione trovata.",pubError:"Pubblicazioni temporaneamente non disponibili. Consulta ORCID.",openPub:"Apri la pubblicazione",publication:"Pubblicazione",loadingUpdates:"Caricamento aggiornamenti…",noUpdates:"Nessun aggiornamento pubblicato.",viewLinkedIn:"Vedi su LinkedIn",updatesError:"Aggiornamenti temporaneamente non disponibili.",heroFigureCaption:"Immagini aeree e maschere semantiche in diversi biomi forestali.",sitesLabel:"siti aerei",patchesLabel:"porzioni di immagine",biomesLabel:"gruppi di biomi",featuredMeta:"2026 · Open data e machine learning",featuredTitle:"Intelligence globale sulla mortalità forestale",featuredText:"Immagini aeree aperte, copertura ecologica e dati pronti per il machine learning applicato al monitoraggio della mortalità forestale.",exploreDataset:"Esplora il dataset ↗",mediaCredit:"Visual scientifici:"}};
-const nav=document.querySelector(".site-nav"),menu=document.querySelector(".menu-toggle"),theme=document.querySelector("#theme-toggle"),lang=document.querySelector("#lang-toggle");
-let publications=[],updates=[];
-const tr=k=>translations[document.documentElement.lang]?.[k]||translations.en[k]||k;
-function menuState(open){nav?.classList.toggle("open",open);menu?.setAttribute("aria-expanded",String(open));menu?.setAttribute("aria-label",tr(open?"closeMenu":"openMenu"))}
-menu?.addEventListener("click",()=>menuState(!nav.classList.contains("open")));document.querySelectorAll(".site-nav a").forEach(a=>a.addEventListener("click",()=>menuState(false)));document.addEventListener("keydown",e=>{if(e.key==="Escape")menuState(false)});
-function themeState(dark){document.body.classList.toggle("dark",dark);theme.textContent=dark?"☾":"☼";theme.setAttribute("aria-pressed",String(dark));theme.setAttribute("aria-label",tr(dark?"light":"dark"));localStorage.setItem("theme",dark?"dark":"light")}
-themeState(localStorage.getItem("theme")==="dark");theme?.addEventListener("click",()=>themeState(!document.body.classList.contains("dark")));
-function language(l){document.documentElement.lang=l;document.querySelectorAll("[data-i18n]").forEach(el=>{const v=translations[l]?.[el.dataset.i18n];if(v)el.textContent=v});document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=translations[l]?.[el.dataset.i18nPlaceholder]||el.placeholder);lang.textContent=l==="en"?"IT":"EN";lang.setAttribute("aria-label",tr("switchLanguage"));localStorage.setItem("language",l);menuState(false);themeState(document.body.classList.contains("dark"));renderPublications();renderUpdates()}
-lang?.addEventListener("click",()=>language(document.documentElement.lang==="en"?"it":"en"));document.querySelector("#year").textContent=new Date().getFullYear();
-function text(parent,tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value||"";parent.appendChild(el);return el}
-function renderPublications(){const root=document.querySelector("#publication-list");if(!root)return;const q=(document.querySelector("#pub-search")?.value||"").toLowerCase(),y=document.querySelector("#pub-year")?.value||"";const list=publications.filter(p=>(!y||String(p.year)===y)&&(!q||[p.title,p.journal,...(p.authors||[])].join(" ").toLowerCase().includes(q)));root.replaceChildren();if(!list.length){text(root,"div","loading-message",tr("noPubs"));return}list.forEach(p=>{const a=document.createElement("article");a.className="publication";text(a,"div","pub-year",p.year);const c=document.createElement("div");text(c,"p","pub-type",[p.journal,p.volume,p.issue,p.pages].filter(Boolean).join(" · ")||p.type||tr("publication"));richTitle(text(c,"h3","",""),p.title);(()=>{const pa=document.createElement("p");pa.className="pub-authors";const au=p.authors||[];const me=au.findIndex(a=>/satta/i.test(a));let show=au.slice(0,6);let extra=au.length-show.length;if(me>=6){show=[...au.slice(0,3),"…",au[me]];extra=au.length-4}else if(me<0&&extra>0){show=[...au.slice(0,3),"…","Gabriele Giuseppe Antonio Satta"]}show.forEach((a,i)=>{if(i)pa.append(", ");if(/satta/i.test(a)){const st=document.createElement("strong");st.className="me";st.textContent=a;pa.appendChild(st)}else pa.append(a)});if(extra>0)pa.append(`, et al. (+${extra})`);c.appendChild(pa)})();a.appendChild(c);const url=p.doi?`https://doi.org/${p.doi}`:p.url;if(url){const link=text(a,"a","pub-link","↗");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",`${tr("openPub")}: ${p.title||""}`)}root.appendChild(a)})}
-async function loadPublications(){const root=document.querySelector("#publication-list");try{const r=await fetch("data/publications.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);const d=await r.json();publications=Array.isArray(d.publications)?d.publications:[];document.querySelector("#last-sync").textContent=d.last_updated||"—";const s=document.querySelector("#pub-year");s.querySelectorAll("option:not(:first-child)").forEach(o=>o.remove());[...new Set(publications.map(p=>p.year).filter(Boolean))].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;s.appendChild(o)});renderPublications()}catch(e){root.replaceChildren();text(root,"div","loading-message",tr("pubError"))}}
-function renderUpdates(){const root=document.querySelector("#updates-list");if(!root)return;root.replaceChildren();if(!updates.length){const a=document.createElement("article");a.className="update-card";text(a,"p","",tr("noUpdates"));const l=text(a,"a","text-link",tr("viewLinkedIn")+" ↗");l.href="https://www.linkedin.com/in/gabriele-giuseppe-antonio-satta/";l.target="_blank";l.rel="noopener noreferrer";root.appendChild(a);return}updates.forEach(u=>{const a=document.createElement("article");a.className="update-card";text(a,"span","update-label",u.source||"LinkedIn");if(u.date){const time=text(a,"time","update-date",u.date);time.dateTime=u.date}text(a,"h3","",u.title);text(a,"p","",u.text);if(u.url){const l=text(a,"a","text-link",tr("viewLinkedIn")+" ↗");l.href=u.url;l.target="_blank";l.rel="noopener noreferrer"}root.appendChild(a)})}
-async function loadUpdates(){const root=document.querySelector("#updates-list");try{const r=await fetch("data/updates.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);const d=await r.json();updates=Array.isArray(d.updates)?d.updates:[];renderUpdates()}catch(e){root.replaceChildren();text(root,"div","loading-message",tr("updatesError"))}}
-document.querySelector("#pub-search")?.addEventListener("input",renderPublications);document.querySelector("#pub-year")?.addEventListener("change",renderPublications);language(localStorage.getItem("language")||"en");loadUpdates();
+"use strict";
+/* English lives in index.html; this file only holds the Italian text and the dynamic strings. */
+const IT = {
+  skip:"Vai al contenuto",brand_sub:"Ecologia forestale · Telerilevamento",
+  nav_research:"Ricerca",nav_projects:"Progetti",nav_publications:"Pubblicazioni",nav_talks:"Congressi",nav_fieldwork:"Sedi",nav_about:"Profilo",nav_contact:"Contatti",
+  hero_eyebrow:"Ecologo forestale e ricercatore in telerilevamento",hero_t1:"Capire le foreste",hero_t2:"dal campo allo spazio.",
+  hero_text:"Studio la salute delle foreste e i cambiamenti degli ecosistemi indotti dal clima, dai querceti mediterranei alle aree protette alpine, unendo ecologia di campo, osservazione della Terra, GIS e modellistica spaziale.",
+  cta_pubs:"Pubblicazioni",cta_cv:"Scarica il CV",
+  f_now:"Oggi",f_now_v:"Borsista di ricerca, UNIBZ · MAP-Rezia",f_teach:"Didattica",f_teach_v:"Università di Sassari, Nuoro · 2026/27",f_works:"Articoli su riviste peer-reviewed",f_awards:"Premi Young Scientist",
+  res_e:"Ricerca",res_t:"Gli ecosistemi forestali di fronte ai cambiamenti ambientali",res_l:"La mia ricerca unisce interpretazione ecologica e tecnologie geospaziali per rilevare, quantificare e spiegare i cambiamenti nelle foreste.",
+  rc1t:"Salute forestale e mortalità degli alberi",rc1p:"Disseccamento delle chiome legato alla siccità, mortalità degli alberi e declino nei querceti mediterranei e nei boschi di olivastro.",
+  rc2t:"Biodiversità e mappatura delle specie",rc2p:"Classificazione delle specie arboree e mappatura della biodiversità forestale nelle aree protette alpine.",
+  rc3t:"Disturbi e rischio",rc3m:"GIS · modellistica spaziale · simulazione del comportamento del fuoco",rc3p:"Come si diffondono patogeni forestali come Phytophthora, e come valutare e ridurre il rischio di incendio.",
+  rc1m:"Rilievi di campo · telerilevamento · analisi iperspettrali",rc2m:"Telerilevamento · machine learning",
+  
+  prj_e:"Progetti",prj_t:"Linee di ricerca",
+  p0w:"2026 – oggi",p0k:"MAP-Rezia · Interreg Italia–Svizzera",p0t:"Mappatura della biodiversità forestale nelle aree protette alpine",p0p:"Telerilevamento e machine learning per classificare le specie arboree e monitorare la biodiversità, alla Libera Università di Bolzano.",
+  p2k:"Deperimento forestale",p2t:"Deperimento forestale indotto dalla siccità",p2p:"Rilevamento, mappatura e modellistica del deperimento nelle foreste mediterranee con Sentinel-2 e machine learning.",
+  p1k:"Ricerca di dottorato",p1t:"Monitoraggio della salute delle querce mediterranee con il telerilevamento",p1p:"Integrazione di telerilevamento, osservazioni di campo e indicatori di salute forestale.",
+  p3k:"Ecologia del fuoco",p3t:"Pascolo in bosco e severità degli incendi",p3p:"Simulazione del comportamento del fuoco (FlamMap) per valutare il pascolo prescritto in bosco come strategia di mitigazione degli incendi.",
+  l_preprint:"Leggi il preprint",l_paper:"Leggi l’articolo",
+  pub_e:"Pubblicazioni",pub_t:"Produzione scientifica",
+  sel1p:"Coautore di un lavoro internazionale che rende liberamente accessibili immagini aeree a risoluzione centimetrica per studiare la mortalità degli alberi nel mondo.",
+  sel2p:"Valutazione di una mappa globale dell’altezza delle chiome, stimata con modelli, per ricavare metriche strutturali forestali in ambiente alpino.",
+  sel3p:"Diverse specie di Phytophthora associate al declino dell’olivastro.",
+  all_works:"Tutti i lavori",search_label:"Cerca pubblicazioni",search_ph:"Cerca titolo, autore, rivista",year_label:"Filtra per anno",all_years:"Tutti gli anni",type_label:"Filtra per tipo",all_types:"Tutti i tipi",synced:"Elenco aggiornato il",
+  tlk_e:"Congressi",tlk_t:"Congressi e premi",tk_poster:"Poster",tk_oral:"Presentazione orale",tk_co:"Coautore",tk_me:"Presentatore",tk_reg:"Convegno regionale · Alà dei Sardi e Buddusò",aw_b:"Premio Umberto Bagnaresi · Miglior poster",aw_y:"Young Scientist Award · Miglior presentazione orale",
+  mon_May:"mag",mon_Jun:"giu",mon_Sep:"set",
+  map_e:"Campo e collaborazioni",map_t:"Dove si fa la ricerca",map_l:"Dai querceti della Sardegna alle aree protette alpine, con esperienze di lavoro in Spagna e in Australia.",map_credit:"Dati cartografici: Natural Earth.",
+  pl_bz:"Libera Università di Bolzano · MAP-Rezia",pl_ss:"Università di Sassari · dottorato, ricerca e didattica",pl_co:"Università di Córdoba · modelli per patogeni forestali",pl_pe:"ArborCarbon · telerilevamento della salute forestale",
+  upd_e:"Aggiornamenti",upd_t:"Attività recenti",
+  abt_e:"Profilo",abt_t:"Ecologia, osservazione della Terra e mappe",photo_alt:"Gabriele Satta interviene a un convegno",
+  about_text:"Ecologo forestale e ricercatore in telerilevamento, con un dottorato in Scienze Agrarie all’Università di Sassari. Lavoro tra le Alpi e la Sardegna: ricerca su biodiversità e salute delle foreste con dati satellitari, droni e machine learning, e didattica universitaria in osservazione della Terra.",
+  d_tools:"Strumenti",d_tools_v:"Sentinel-2, Google Earth Engine, QGIS, Python, R, droni, LiDAR",d_lang:"Lingue",d_lang_v:"Italiano (madrelingua), sardo (fluente), inglese (B2), spagnolo (A1)",d_cert:"Certificazioni",d_cert_v:"Pilota di droni, OPEN A1/A3 e A2",d_comm:"Impegno",d_comm_v:"Consulta dei giovani della Riserva della Biosfera MaB UNESCO Tepilora, Rio Posada e Montalbo · organizzatore del Southern European Regional Meeting IFSA 2022",
+  tl1w:"Giu 2026 – oggi",tl1t:"Borsista di ricerca, Libera Università di Bolzano",tl1p:"Progetto MAP-Rezia",
+  tl1bw:"A.A. 2026/27",tl1bt:"Docente a contratto, Università di Sassari (Nuoro)",tl1bp:"Earth Observation for Forest Monitoring · 3 CFU, 24 ore",
+  tl2w:"Nov 2025 – mag 2026",tl2t:"Borsa di ricerca, Università di Sassari",tl2p:"Salute dei querceti con dati satellitari e modelli predittivi",
+  tl3w:"Ott 2024 – mag 2025",tl3t:"Consulente in telerilevamento, ArborCarbon (Perth)",tl3p:"Analisi multispettrali e iperspettrali da aereo, modelli di malattia, salute forestale",
+  tl5w:"Nov 2022 – feb 2026",tl5t:"Dottorato in Scienze Agrarie, Università di Sassari",tl5p:"Giudizio: eccellente",
+  tl4w:"Mar – giu 2023",tl4t:"Tirocinio Erasmus, Università di Córdoba",tl4p:"Modellizzazione della diffusione dei patogeni forestali",
+  tlTt:"Supporto alla didattica, Università di Sassari (Nuoro)",tlTp:"Monitoraggio fitosanitario: rilievi in campo, seminari su GIS e telerilevamento",
+  tl2022w:"Apr – lug 2022",tl2022t:"Borsa di ricerca, Università di Sassari",tl2022p:"Analisi del rischio incendi e gestione preventiva del pascolo arborato",
+  tlMsct:"Laurea magistrale in Scienze Forestali e Ambientali",tlMscp:"con lode · abilitazione alla professione di dottore agronomo e dottore forestale (2022)",
+  tlBsct:"Laurea triennale in Scienze Forestali e Ambientali",tlBscp:"con lode · Honors Graduate, A.A. 2019–2020",
+  ct_e:"Contatti",ct_t:"Lavori su foreste e osservazione della Terra? Parliamone.",ct_l:"Per collaborazioni di ricerca, seminari e didattica.",copy:"Copia indirizzo",place:"Bolzano, Italia",
+  tlAw:"Set 2020",tlAt:"Tirocinio pre-laurea, AGRIS (Ricerca per la sughericoltura e la selvicoltura)",tlAp:"Monitoraggio fitosanitario nelle sugherete della Sardegna",
+  doc_title:"Gabriele Giuseppe Antonio Satta, PhD — Ecologia forestale e telerilevamento",doc_desc:"Gabriele Satta, PhD: ecologo forestale e ricercatore in telerilevamento alla Libera Università di Bolzano. Salute delle foreste, mortalità degli alberi, osservazione della Terra e GIS.",
+  nav_label:"Principale",
+  map_alt:"Mappa dei luoghi di ricerca: Bolzano, Sassari, Nuoro e Córdoba",world_alt:"Planisfero che collega l’Italia a Perth, in Australia",to_top:"Torna all’inizio",l_db:"Esplora deadtrees.earth",
+  sel1t:"deadtrees.earth: un archivio aperto di immagini aeree sulla mortalità degli alberi",sel2t:"Quanto è affidabile nelle Alpi una mappa globale dell’altezza delle chiome a 1 m?",sel3t:"Phytophthora e declino dell’olivastro in Sardegna"
+};
+const UI = {
+  en:{works:n=>`${n} ${n===1?"work":"works"}`,none:"No publications match these filters.",loading:"Loading…",err:"The list could not be loaded. Please see",cite:"Copy BibTeX",done:"Copied",fail:"Select and copy",doi:"Open",article:"Journal article",preprint:"Preprint",poster:"Conference poster",magazine:"Magazine article",other:"Other",openMenu:"Open menu",closeMenu:"Close menu",dark:"Use dark theme",light:"Use light theme",lang:"IT, passa all’italiano",linkedin:"View on LinkedIn",noUpdates:"No updates yet.",updErr:"Updates could not be loaded. Please see",showAll:n=>`Show all ${n} works`},
+  it:{works:n=>`${n} ${n===1?"lavoro":"lavori"}`,none:"Nessuna pubblicazione corrisponde ai filtri.",loading:"Caricamento…",err:"Impossibile caricare l’elenco. Consulta",cite:"Copia BibTeX",done:"Copiato",fail:"Seleziona e copia",doi:"Apri",article:"Articolo su rivista",preprint:"Preprint",poster:"Poster a congresso",magazine:"Articolo divulgativo",other:"Altro",openMenu:"Apri il menu",closeMenu:"Chiudi il menu",dark:"Usa il tema scuro",light:"Usa il tema chiaro",lang:"EN, switch to English",linkedin:"Vedi su LinkedIn",noUpdates:"Ancora nessun aggiornamento.",updErr:"Impossibile caricare gli aggiornamenti. Consulta",showAll:n=>`Mostra tutti i ${n} lavori`}
+};
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);document.querySelector(".scroll-progress")?.style.setProperty("transform",`scaleX(${p})`)},{passive:true});
-const _lp=loadPublications;loadPublications=async()=>{await _lp();const el=document.querySelector("#stat-pubs");if(el&&publications.length)el.textContent=publications.length};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
+};
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+/* Italicise genus names without ever using innerHTML on external data. */
+function sci(node, text) {
+  String(text || "").split(/(Phytophthora|Quercus ilex)/).forEach((part, i) => node.append(i % 2 ? el("em", "", part) : part));
+  return node;
+}
+function outLink(href, text, cls) {
+  const a = el("a", cls, text);
+  a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
+}
+const str = v => typeof v === "string" || typeof v === "number" ? String(v).trim() : "";
+const safeUrl = u => /^https?:\/\//i.test(str(u)) ? str(u) : "";
 
-loadPublications();
+let lang = "en", publications = [], updates = [], lastSync = "", pubState = "loading", updState = "loading", expanded = false;
+const ui = () => UI[lang];
+const fmtDate = s => {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s || "");
+  if (!m) return s || "";
+  return new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { year: "numeric", month: "long", ...(m[3] && { day: "numeric" }) }).format(new Date(+m[1], m[2] - 1, +(m[3] || 1)));
+};
 
-if(window.L&&document.querySelector("#research-map")){const map=L.map("research-map",{scrollWheelZoom:false});L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:12}).addTo(map);[["Bolzano — UNIBZ, MAP-Rezia",46.4983,11.3548],["Nuoro / Sassari — teaching & PhD",40.321,9.33],["Córdoba — Erasmus traineeship",37.8847,-4.7792],["Perth — ArborCarbon",-31.9505,115.8605]].forEach(([t,la,lo])=>L.marker([la,lo]).addTo(map).bindPopup(t));map.fitBounds([[46.5,11.35],[40.32,9.33],[37.88,-4.78],[-31.95,115.86]],{padding:[30,30]});}
+/* ---------- language ---------- */
+const original = new Map($$("[data-i18n]").map(n => [n, [...n.childNodes].map(c => c.cloneNode(true))]));
+const attrs = [["data-i18n-placeholder", "placeholder"], ["data-i18n-alt", "alt"], ["data-i18n-label", "aria-label"], ["data-i18n-content", "content"]]
+  .flatMap(([d, a]) => $$(`[${d}]`).map(n => ({ n, a, key: n.getAttribute(d), en: n.getAttribute(a) })));
 
-const tt=document.querySelector("#to-top");addEventListener("scroll",()=>tt?.classList.toggle("show",scrollY>700),{passive:true});tt?.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
-document.querySelector("#copy-email")?.addEventListener("click",async e=>{try{await navigator.clipboard.writeText("gsatta@unibz.it");e.target.textContent="Copied ✓";setTimeout(()=>e.target.textContent="Copy email",2000)}catch{}});
+function translate(n) {
+  const t = lang === "it" && IT[n.dataset.i18n];
+  if (!t) return n.replaceChildren(...original.get(n).map(c => c.cloneNode(true)));
+  const link = $("a", n);
+  const target = link || n;
+  target.replaceChildren();
+  sci(target, t);
+  if (link) n.replaceChildren(link);
+}
 
-document.querySelectorAll(".feature-card,.project-card,.selected-card").forEach(el=>{el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-.5)*-6,ry=((e.clientX-r.left)/r.width-.5)*6;el.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`});el.addEventListener("pointerleave",()=>el.style.transform="")});
+function setLang(next) {
+  lang = next === "it" ? "it" : "en";
+  document.documentElement.lang = lang;
+  original.forEach((nodes, n) => translate(n));
+  attrs.forEach(({ n, a, key, en }) => n.setAttribute(a, (lang === "it" && IT[key]) || en));
+  $("#lang").textContent = lang === "en" ? "IT" : "EN";
+  $("#lang").setAttribute("aria-label", ui().lang);
+  setMenu(false);
+  labelTheme();
+  fillFilters();
+  renderPublications();
+  renderUpdates();
+}
 
-// NDVI explorer
-(()=>{const scene=document.querySelector("#ndvi-scene"),range=document.querySelector("#ndvi-range");if(!scene||!range)return;const trees=[];for(let i=0;i<70;i++){const t=document.createElement("i");t.style.left=Math.random()*96+"%";t.style.top=(18+Math.random()*68)+"%";const sz=14+Math.random()*30;t.style.width=t.style.height=sz+"px";scene.appendChild(t);trees.push({el:t,seed:Math.random()})}const upd=()=>{const v=+range.value;const ndvi=(0.82-v*0.0055);document.querySelector("#ndvi-value").textContent=ndvi.toFixed(2);const st=document.querySelector("#ndvi-state");st.textContent=v<35?"Healthy canopy":v<65?"Water stress":"Dieback spreading";trees.forEach(({el,seed})=>{const sick=seed<v/115;el.style.background=sick?"radial-gradient(circle at 35% 35%,#c98a4b,#7a4a22)":"radial-gradient(circle at 35% 35%,#7fc96b,#1e5c3a)";el.style.opacity=sick?.75:1})};range.addEventListener("input",upd);upd()})();
+/* ---------- theme and menu ---------- */
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+function labelTheme() { $("#theme").setAttribute("aria-label", isDark() ? ui().light : ui().dark); }
+function setMenu(open) {
+  $("#nav").classList.toggle("open", open);
+  $("#menu").setAttribute("aria-expanded", String(open));
+  $("#menu").setAttribute("aria-label", open ? ui().closeMenu : ui().openMenu);
+}
+$("#lang").addEventListener("click", () => {
+  setLang(lang === "en" ? "it" : "en");
+  store.set("language", lang);
+  const url = new URL(location.href);
+  if (url.searchParams.has("lang")) { url.searchParams.set("lang", lang); history.replaceState(null, "", url); }
+});
+$("#theme").addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  store.set("theme", next);
+  labelTheme();
+});
+/* On small screens the menu panel follows its button, so that Tab goes from one into the other. */
+const narrow = matchMedia("(max-width:1180px)");
+function placeNav() {
+  const bar = $(".bar");
+  if (narrow.matches) bar.append($("#nav")); else bar.insertBefore($("#nav"), $(".tools"));
+  setMenu(false);
+}
+narrow.addEventListener("change", placeNav);
+placeNav();
+$("#menu").addEventListener("click", () => setMenu(!$("#nav").classList.contains("open")));
+$$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("#nav").classList.contains("open")) { setMenu(false); $("#menu").focus(); }
+});
+document.addEventListener("click", e => { if (!e.target.closest(".site-header")) setMenu(false); });
+/* From here on the collapsed menu works; theme.js keeps the plain layout if we never get this far. */
+document.documentElement.classList.add("js", "ready");
+
+/* Highlight the section being read. */
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  $$("#nav a").forEach(a => a.hash === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}), { rootMargin: "-35% 0px -60% 0px" });
+$$("main>section,footer").forEach(s => spy.observe(s));
+
+/* Back to top appears once the hero is out of the way. */
+const toTop = () => $("#to-top").classList.toggle("show", scrollY > innerHeight);
+addEventListener("scroll", toTop, { passive: true });
+toTop();
+
+/* ---------- publications ---------- */
+/* Keep only usable records and fields, so one bad entry cannot empty the page. */
+function tidyWork(p) {
+  if (!p || typeof p !== "object" || !str(p.title)) return null;
+  const work = Object.fromEntries(["title", "year", "type", "journal", "doi", "url", "volume", "issue", "pages"].map(k => [k, str(p[k])]));
+  work.journal = work.journal.replace(/^ssrn$/i, "SSRN");
+  work.authors = (Array.isArray(p.authors) ? p.authors : []).map(str).filter(Boolean);
+  work.authors_truncated = !!p.authors_truncated;
+  return work;
+}
+const kind = p => {
+  if (/ssrn|arxiv|preprint/i.test(`${p.journal} ${p.type}`)) return "preprint";
+  if (/poster/i.test(p.type)) return "poster";
+  if (/magazine/i.test(p.type) || /^sherwood/i.test(p.journal)) return "magazine";
+  return /journal/i.test(p.type) ? "article" : "other";
+};
+const truncated = p => p.authors_truncated || p.authors.length === 50;
+const isMe = a => /\bsatta\b/i.test(a);
+
+/* "Satta, G.G.A.", "GG Satta" and "Christopher R Hakkenberg" all become "initials and names, then surname". */
+function splitName(name) {
+  const dotted = w => /^\p{Lu}{1,3}$/u.test(w) ? [...w].join(".") + "." : w;
+  const [last, ...rest] = name.split(",").map(s => s.trim());
+  if (rest.length) return { given: rest.join(" ").split(/\s+/).map(dotted).join(" "), family: last };
+  const words = name.split(/\s+/), family = words.pop();
+  /* A run of leading initials marks everything after it as surname ("DS La Mela Veca"). */
+  let n = 0;
+  while (n < words.length && /^(\p{Lu}{1,3}|(\p{Lu}\.)+)$/u.test(words[n])) n++;
+  const cut = n || words.length;
+  return { given: words.slice(0, cut).map(dotted).join(" "), family: [...words.slice(cut), family].join(" ") };
+}
+const showName = a => { const { given, family } = splitName(a); return [given, family].filter(Boolean).join(" "); };
+
+function authorLine(p) {
+  const au = p.authors, cut = truncated(p);
+  const node = el("p", "pub-authors");
+  let show = au, extra = 0, tail = false;
+  if (au.length > 8 || cut) {
+    const me = au.findIndex(isMe);
+    show = au.slice(0, 3);
+    if (me >= 3) show.push("…", au[me]);
+    /* ORCID stops at 50 contributors, so the owner may be missing from a long list. */
+    else if (me < 0 && cut) show.push("…", "Gabriele Giuseppe Antonio Satta");
+    extra = au.length - 4;
+    tail = true;
+  }
+  show.forEach((a, i) => { if (i) node.append(", "); node.append(isMe(a) ? el("b", "", showName(a)) : a === "…" ? a : showName(a)); });
+  if (tail) node.append(cut ? ", et al." : extra > 0 ? `, et al. (${au.length})` : "");
+  return node;
+}
+
+const ascii = s => fold(s).replace(/[^a-z0-9]/g, "");
+const STOP = new Set("a an and the of on in to for il lo la le gli i un uno una di da del della l".split(" "));
+function baseKey(p) {
+  const first = p.authors[0], family = first ? splitName(first).family : "satta";
+  const word = p.title.split(/[\s’'—–:.,()-]+/).map(ascii).find(w => w && !STOP.has(w)) || "";
+  return ascii(family) + ascii(p.year) + word;
+}
+function citeKey(p) {
+  const key = baseKey(p), same = publications.filter(q => baseKey(q) === key);
+  return same.length > 1 ? key + String.fromCharCode(97 + same.indexOf(p)) : key;
+}
+function bibtex(p) {
+  const esc = s => String(s).replace(/[{}\\]/g, "").replace(/([&%#_$])/g, "\\$1");
+  const type = kind(p) === "article" ? "article" : "misc";
+  const names = p.authors.map(a => { const { given, family } = splitName(a); return given ? `${family}, ${given}` : family; });
+  const authors = [...names, ...(truncated(p) ? ["others"] : [])].join(" and ");
+  const fields = { title: `{${esc(p.title)}}`, author: esc(authors), year: p.year, [type === "article" ? "journal" : "howpublished"]: esc(p.journal), volume: p.volume, number: p.issue, pages: p.pages.replace(/\s*[-–—]+\s*/g, "--"), doi: p.doi, url: p.doi ? "" : safeUrl(p.url) };
+  return `@${type}{${citeKey(p)},\n${Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `  ${k} = {${v}}`).join(",\n")}\n}`;
+}
+
+const timers = new WeakMap();
+/* Some in-app viewers block the clipboard API: try the older command too. */
+function legacyCopy(text) {
+  const box = el("textarea", "sr");
+  box.value = text;
+  box.readOnly = true;
+  document.body.append(box);
+  box.select();
+  box.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { /* blocked */ }
+  box.remove();
+  return ok;
+}
+async function copy(text, button) {
+  const host = button.parentElement;
+  host.nextElementSibling?.matches(".copy-box") && host.nextElementSibling.remove();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); }
+  catch { ok = legacyCopy(text); }
+  if (!ok) {
+    /* Last resort: show the text, already selected, to copy by hand. */
+    const box = el("textarea", "copy-box");
+    box.value = text;
+    box.readOnly = true;
+    box.rows = Math.min(10, text.split("\n").length);
+    box.setAttribute("aria-label", ui().fail);
+    host.after(box);
+    box.focus({ preventScroll: true });
+    box.select();
+  }
+  button.textContent = $("#status").textContent = ok ? ui().done : ui().fail;
+  clearTimeout(timers.get(button));
+  /* Rebuild the label from its source, never from what the button happens to show now. */
+  timers.set(button, setTimeout(() => {
+    if (original.has(button)) translate(button); else button.textContent = ui().cite;
+    $("#status").textContent = "";
+  }, ok ? 1800 : 5000));
+}
+
+function fillFilters() {
+  const fill = (select, values, label) => {
+    const chosen = select.value;
+    $$("option:not(:first-child)", select).forEach(o => o.remove());
+    values.forEach(v => { const o = el("option", "", label(v)); o.value = v; select.append(o); });
+    select.value = chosen;
+  };
+  fill($("#year"), [...new Set(publications.map(p => p.year).filter(Boolean))].sort().reverse(), v => v);
+  fill($("#type"), ["article", "preprint", "poster", "magazine", "other"].filter(k => publications.some(p => kind(p) === k)), k => ui()[k]);
+}
+
+function fold(s) { return String(s).normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").toLowerCase(); }
+
+function failure(node, message, url, name) {
+  node.replaceChildren(message + " ", outLink(url, name), ".");
+}
+
+function renderPublications() {
+  const root = $("#pubs"), count = $("#count"), more = $("#show-all");
+  if (pubState !== "ok") {
+    root.replaceChildren();
+    more.hidden = true;
+    if (pubState === "loading") count.textContent = ui().loading;
+    else failure(count, ui().err, "https://orcid.org/0009-0001-7762-0676", "ORCID");
+    return;
+  }
+  const words = fold($("#q").value).split(/\s+/).filter(Boolean), year = $("#year").value, type = $("#type").value;
+  const list = publications.filter(p => {
+    const names = p.authors.map(showName);
+    const hay = fold([p.title, p.journal, p.year, p.doi, ...p.authors, ...names].join(" "));
+    return (!year || p.year === year) && (!type || kind(p) === type) && words.every(w => hay.includes(w.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:)/, "")));
+  });
+  count.textContent = list.length ? ui().works(list.length) : ui().none;
+  /* Phones start with five works (see the stylesheet); any search or filter shows every match. */
+  const collapsed = !expanded && !words.length && !year && !type && list.length > 5;
+  root.classList.toggle("collapsed", collapsed);
+  more.hidden = !collapsed;
+  more.textContent = ui().showAll(list.length);
+  root.replaceChildren(...list.map(p => {
+    const li = el("li", "pub"), body = el("div");
+    li.append(el("span", "pub-year", p.year), body);
+    const detail = [p.journal, p.volume && `vol. ${p.volume}`, p.pages].filter(Boolean).join(" · ");
+    body.append(el("p", "venue", [ui()[kind(p)], detail].filter(Boolean).join(" — ")));
+    const url = p.doi ? `https://doi.org/${encodeURI(p.doi)}` : safeUrl(p.url);
+    const h = el("h4"), title = url ? outLink(url) : h;
+    sci(title, p.title);
+    if (url) h.append(title);
+    const actions = el("div", "pub-actions");
+    if (url) actions.append(outLink(url, p.doi ? `DOI ${p.doi}` : ui().doi));
+    const b = el("button", "", ui().cite);
+    b.type = "button";
+    b.addEventListener("click", () => copy(bibtex(p), b));
+    actions.append(b);
+    body.append(h, authorLine(p), actions);
+    return li;
+  }));
+  if (lastSync) { $("#synced").textContent = fmtDate(lastSync); $("#synced").dateTime = lastSync; }
+}
+["input", "change"].forEach(ev => ["#q", "#year", "#type"].forEach(s => $(s).addEventListener(ev, renderPublications)));
+$("#show-all").addEventListener("click", () => {
+  expanded = true;
+  renderPublications();
+  $$("#pubs .pub")[5]?.querySelector("a,button")?.focus({ preventScroll: true });
+});
+
+/* ---------- updates ---------- */
+function renderUpdates() {
+  const root = $("#updates-list");
+  if (updState === "loading") return root.replaceChildren(el("p", "meta", ui().loading));
+  if (updState === "error") {
+    const p = el("p", "meta");
+    failure(p, ui().updErr, "https://www.linkedin.com/in/gabriele-giuseppe-antonio-satta/", "LinkedIn");
+    return root.replaceChildren(p);
+  }
+  if (!updates.length) return root.replaceChildren(el("p", "meta", ui().noUpdates));
+  root.replaceChildren(...updates.slice(0, 3).map(u => {
+    const a = el("article", "update"), it = lang === "it";
+    const time = el("time", "venue", fmtDate(str(u.date)));
+    time.dateTime = str(u.date);
+    a.append(time, sci(el("h3"), (it && str(u.title_it)) || str(u.title)), sci(el("p"), (it && str(u.text_it)) || str(u.text)));
+    if (safeUrl(u.url)) a.append(outLink(safeUrl(u.url), ui().linkedin, "more"));
+    return a;
+  }));
+}
+
+const load = async file => {
+  const r = await fetch(file, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`${file}: ${r.status}`);
+  return r.json();
+};
+
+/* ---------- map ---------- */
+$$("[data-place]").forEach(li => {
+  const pins = li.dataset.place.split(" ").map(id => $(`[data-pin="${id}"]`));
+  const set = on => { li.classList.toggle("on", on); pins.forEach(p => p?.classList.toggle("on", on)); };
+  li.addEventListener("pointerenter", () => set(true));
+  li.addEventListener("pointerleave", () => set(false));
+});
+
+/* ---------- start ---------- */
+$("#now").textContent = new Date().getFullYear();
+$("#copy").addEventListener("click", e => copy("gsatta@unibz.it", e.currentTarget));
+
+let moved = false;
+["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+
+setLang(new URLSearchParams(location.search).get("lang") || store.get("language") || "en");
+
+const worksReady = load("data/publications.json").then(d => {
+  publications = (Array.isArray(d.publications) ? d.publications : []).map(tidyWork).filter(Boolean);
+  if (!publications.length) throw new Error("no publications");
+  lastSync = str(d.last_updated);
+  $("#stat-pubs").textContent = publications.filter(p => kind(p) === "article").length;
+  pubState = "ok";
+  fillFilters();
+  renderPublications();
+}).catch(() => { pubState = "error"; renderPublications(); });
+const updatesReady = load("data/updates.json").then(d => {
+  if (!Array.isArray(d.updates)) throw new Error("no updates");
+  updates = d.updates.filter(u => u && typeof u === "object" && str(u.title)).sort((a, b) => str(b.date).localeCompare(str(a.date)));
+  updState = "ok";
+  renderUpdates();
+}).catch(() => { updState = "error"; renderUpdates(); });
+
+/* The lists change the page height, so land on a linked section again once they are in. */
+Promise.allSettled([worksReady, updatesReady, document.fonts?.ready]).then(() => {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target && !moved) target.scrollIntoView({ behavior: "instant" });
+});
+

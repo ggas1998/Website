@@ -62,7 +62,10 @@
         "Maximilian Fabi",
         "Fabian Fassnacht"
       ],
-      "orcid_put_code": 195206033
+      "orcid_put_code": 195206033,
+      "volume": "332",
+      "pages": "115027",
+      "authors_truncated": true
     },
     {
       "title": "Opening ecological data to reduce bias and strengthen AI in ecology",
@@ -136,7 +139,9 @@
         "Patrick Kacic",
         "Roberto Tognetti"
       ],
-      "orcid_put_code": 221974423
+      "orcid_put_code": 221974423,
+      "volume": "97",
+      "pages": "103950"
     },
     {
       "title": "Applying the IOTA2 Chain for Automated 10 m Crop Map Production in a Mediterranean Environment",
@@ -155,6 +160,20 @@
         "Marta Debolini"
       ],
       "orcid_put_code": 226421547
+    },
+    {
+      "title": "Tree climbing a supporto dell’estrazione di sughero in quota: alcuni risultati del Progetto Làndhe",
+      "year": 2025,
+      "type": "magazine-article",
+      "journal": "Sherwood - Foreste e Alberi Oggi",
+      "url": "https://www.rivistasherwood.it/t/fuori-foresta/estrazione-sughero-treeclimbing-progetto-landhe.html",
+      "authors": [
+        "P. Cetera",
+        "Gabriele Giuseppe Antonio Satta",
+        "I. Piredda",
+        "Y. Giambastiani",
+        "M. Mattei"
+      ]
     },
     {
       "title": "The vulnerability of Mediterranean forests to extreme heat and drought events: the case of Holm oak (Quercus ilex L.) dieback in Italy",
@@ -242,7 +261,7 @@
       "type": "journal-article",
       "journal": "Sherwood - Foreste e Alberi Oggi",
       "doi": null,
-      "url": "https://www.rivistasherwood.it/",
+      "url": "https://www.rivistasherwood.it/t/gestione/sardegna-deperimento-sughere.html",
       "authors": [
         "Seddaiu, Salvatore",
         "Piras, Giovanni",
