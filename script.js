@@ -49,6 +49,12 @@ const IT = {
   map_alt:"Mappa dei luoghi di ricerca: Bolzano, Sassari, Nuoro e Córdoba",world_alt:"Planisfero che collega l’Italia a Perth, in Australia",to_top:"Torna all’inizio",l_db:"Esplora deadtrees.earth",
   sel1t:"deadtrees.earth: un archivio aperto di immagini aeree sulla mortalità degli alberi",sel2t:"Quanto è affidabile nelle Alpi una mappa globale dell’altezza delle chiome a 1 m?",sel3t:"Phytophthora e declino dell’olivastro in Sardegna"
 };
+const TYPES = {
+  en: { year: "Filter by year", type: "Filter by type", allYears: "All years", allTypes: "All types", none: "Nothing matches these filters.", count: n => `${n} ${n === 1 ? "result" : "results"}`,
+    oral: "Oral", poster: "Poster", health: "Forest health", biodiversity: "Biodiversity", fire: "Fire ecology", work: "Work", teaching: "Teaching", education: "Education", award: "Awards", research: "Research", other: "Other" },
+  it: { year: "Filtra per anno", type: "Filtra per tipologia", allYears: "Tutti gli anni", allTypes: "Tutte le tipologie", none: "Nessuna voce corrisponde ai filtri.", count: n => `${n} ${n === 1 ? "risultato" : "risultati"}`,
+    oral: "Orale", poster: "Poster", health: "Salute delle foreste", biodiversity: "Biodiversità", fire: "Ecologia del fuoco", work: "Lavoro", teaching: "Didattica", education: "Formazione", award: "Premi", research: "Ricerca", other: "Altro" }
+};
 const UI = {
   en:{works:n=>`${n} ${n===1?"work":"works"}`,none:"No publications match these filters.",loading:"Loading…",err:"The list could not be loaded. Please see",cite:"Copy BibTeX",done:"Copied",fail:"Select and copy",doi:"Open",article:"Journal article",preprint:"Preprint",poster:"Conference poster",magazine:"Magazine article",other:"Other",openMenu:"Open menu",closeMenu:"Close menu",dark:"Use dark theme",light:"Use light theme",lang:"IT, passa all’italiano",linkedin:"View on LinkedIn",noUpdates:"No updates yet.",updErr:"Updates could not be loaded. Please see",showAll:n=>`Show all ${n} works`},
   it:{works:n=>`${n} ${n===1?"lavoro":"lavori"}`,none:"Nessuna pubblicazione corrisponde ai filtri.",loading:"Caricamento…",err:"Impossibile caricare l’elenco. Consulta",cite:"Copia BibTeX",done:"Copiato",fail:"Seleziona e copia",doi:"Apri",article:"Articolo su rivista",preprint:"Preprint",poster:"Poster a congresso",magazine:"Articolo divulgativo",other:"Altro",openMenu:"Apri il menu",closeMenu:"Chiudi il menu",dark:"Usa il tema scuro",light:"Usa il tema chiaro",lang:"EN, switch to English",linkedin:"Vedi su LinkedIn",noUpdates:"Ancora nessun aggiornamento.",updErr:"Impossibile caricare gli aggiornamenti. Consulta",showAll:n=>`Mostra tutti i ${n} lavori`}
@@ -112,6 +118,7 @@ function setLang(next) {
   setMenu(false);
   labelTheme();
   fillFilters();
+  staticFilters();
   renderPublications();
   renderUpdates();
 }
@@ -343,6 +350,52 @@ $("#show-all").addEventListener("click", () => {
 });
 
 /* ---------- updates ---------- */
+/* ---------- year and type filters for the other dated sections ---------- */
+const FILTER_TYPES = {
+  talks: ["oral", "poster"],
+  projects: ["health", "biodiversity", "fire"],
+  timeline: ["work", "teaching", "education"],
+  updates: ["award", "research", "teaching", "other"]
+};
+function filterBar(name, anchor, items, apply) {
+  let bar = document.getElementById(`filter-${name}`);
+  if (!bar) {
+    bar = el("div", "filters needs-js");
+    bar.id = `filter-${name}`;
+    const count = el("p", "meta");
+    count.setAttribute("aria-live", "polite");
+    bar.append(el("select"), el("select"), count);
+    anchor.before(bar);
+  }
+  const [year, type] = $$("select", bar);
+  const fill = (select, label, all, values, text) => {
+    const chosen = select.value;
+    select.setAttribute("aria-label", label);
+    select.replaceChildren(...["", ...values].map(v => { const o = el("option", "", v ? text(v) : all); o.value = v; return o; }));
+    select.value = values.includes(chosen) ? chosen : "";
+  };
+  const t = TYPES[lang];
+  fill(year, t.year, t.allYears, [...new Set(items().flatMap(i => i.years))].sort().reverse(), v => v);
+  fill(type, t.type, t.allTypes, FILTER_TYPES[name].filter(k => items().some(i => i.type === k)), k => t[k]);
+  const run = () => {
+    const match = i => (!year.value || i.years.includes(year.value)) && (!type.value || i.type === type.value);
+    const n = apply(items().filter(match), Boolean(year.value || type.value));
+    $("p", bar).textContent = year.value || type.value ? (n ? t.count(n) : t.none) : "";
+  };
+  year.onchange = type.onchange = run;
+  run();
+}
+function staticFilters() {
+  $$("[data-filter]").forEach(list => {
+    const nodes = $$("[data-type]", list);
+    filterBar(list.dataset.filter, list, () => nodes.map(node => ({ node, years: node.dataset.years.split(" "), type: node.dataset.type })), shown => {
+      const keep = new Set(shown.map(i => i.node));
+      nodes.forEach(n => { n.hidden = !keep.has(n); });
+      return keep.size;
+    });
+  });
+}
+
 function renderUpdates() {
   const root = $("#updates-list");
   if (updState === "loading") return root.replaceChildren(el("p", "meta", ui().loading));
@@ -352,14 +405,22 @@ function renderUpdates() {
     return root.replaceChildren(p);
   }
   if (!updates.length) return root.replaceChildren(el("p", "meta", ui().noUpdates));
-  root.replaceChildren(...updates.slice(0, 3).map(u => {
+  const card = u => {
     const a = el("article", "update"), it = lang === "it";
     const time = el("time", "venue", fmtDate(str(u.date)));
     time.dateTime = str(u.date);
     a.append(time, sci(el("h3"), (it && str(u.title_it)) || str(u.title)), sci(el("p"), (it && str(u.text_it)) || str(u.text)));
     if (safeUrl(u.url)) a.append(outLink(safeUrl(u.url), ui().linkedin, "more"));
     return a;
-  }));
+  };
+  const kindOf = u => {
+    const k = str(u.source).split("·")[0].trim().toLowerCase();
+    return FILTER_TYPES.updates.includes(k) ? k : "other";
+  };
+  filterBar("updates", root, () => updates.map(u => ({ u, years: [str(u.date).slice(0, 4)].filter(Boolean), type: kindOf(u) })), (shown, filtered) => {
+    root.replaceChildren(...(filtered ? shown : shown.slice(0, 3)).map(i => card(i.u)));
+    return shown.length;
+  });
 }
 
 const load = async file => {

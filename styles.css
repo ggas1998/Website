@@ -108,6 +108,9 @@ h1 em{color:var(--lime);font-weight:340}
 .pub-bar h3{margin-right:auto;font-size:1.6rem}
 input[type=search],select{font:400 1rem var(--sans);min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px}
 input[type=search]{width:min(320px,100%)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.filters select{min-width:0;max-width:100%}
+@media(max-width:640px){.filters select{flex:1}}
 .pubs{border-top:1px solid var(--ink);margin-top:8px}
 .pub{display:grid;grid-template-columns:80px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
 .pub-year{font:440 1.3rem var(--serif);color:var(--accent)}
@@ -241,7 +244,7 @@ html.js .fallback{display:none}
 /* Print always uses the light palette, whatever theme is on screen. */
 @media print{
   html:root:root{--bg:#fff;--tint:#fff;--card:#fff;--ink:#000;--muted:#333;--line:#bbb;--accent:#14452f;--award:#6b370c;color-scheme:light}
-  .site-header,.actions,.pub-bar,.pub-actions,.show-all,#copy,.map-box,.to-top,.skip{display:none!important}
+  .site-header,.actions,.pub-bar,.filters,.pub-actions,.show-all,#copy,.map-box,.to-top,.skip{display:none!important}
   .hero,.footer,.featured article,.section.tint{background:none}
   .hero,.hero *,.footer,.footer *,.featured *,.featured .venue{color:#000!important}
   
